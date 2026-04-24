@@ -47,8 +47,10 @@ public class SecurityConfig {
             	            "/css/**", "/js/**"
             	    ).permitAll()
             	    .requestMatchers("/auth/**", "/hello").permitAll()
+                     .requestMatchers("/customer/cart/**").hasRole("USER")
             	    .requestMatchers("/admin/**").hasRole("ADMIN")
                     .requestMatchers("/products/**").hasAnyRole("USER", "ADMIN")
+                    .requestMatchers("/admin/**").hasRole("ADMIN")
             	    .requestMatchers("/customer/**").hasAnyRole("USER", "ADMIN")
             	    .anyRequest().authenticated()
             	)
